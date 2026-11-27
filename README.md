@@ -18,7 +18,6 @@
 
 <br />
 
-*Built as a Data Structures and Algorithms course project.*
 
 </div>
 
