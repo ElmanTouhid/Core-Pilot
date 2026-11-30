@@ -940,3 +940,319 @@ tbody tr:hover {
         flex: 1;
     }
 }
+
+
+/* =========================================
+   COREPILOT MOTION DESIGN
+   CSS-only visual enhancement; original theme preserved.
+========================================= */
+
+@keyframes cp-page-arrive {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cp-sidebar-arrive {
+    from { opacity: 0; transform: translateX(-18px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cp-hero-arrive {
+    0% { opacity: 0; transform: translateY(18px) scale(0.985); }
+    70% { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cp-aurora-drift {
+    0%, 100% { transform: translate3d(-4%, -3%, 0) scale(1); }
+    50% { transform: translate3d(5%, 4%, 0) scale(1.12); }
+}
+
+@keyframes cp-border-glow {
+    0%, 100% { opacity: .28; }
+    50% { opacity: .75; }
+}
+
+@keyframes cp-card-enter {
+    from { opacity: 0; transform: translateY(24px) scale(.975); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cp-sheen {
+    0% { transform: translateX(-150%) skewX(-18deg); }
+    55%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+@keyframes cp-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(22, 139, 255, 0); }
+    50% { box-shadow: 0 0 0 7px rgba(22, 139, 255, .08); }
+}
+
+@keyframes cp-block-in {
+    from { opacity: 0; transform: translateY(12px) scaleX(.82); }
+    to { opacity: 1; transform: translateY(0) scaleX(1); }
+}
+
+@keyframes cp-item-in {
+    from { opacity: 0; transform: translateY(10px) scale(.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cp-title-line {
+    from { width: 0; }
+    to { width: min(100%, 76px); }
+}
+
+.app-container {
+    isolation: isolate;
+}
+
+.sidebar {
+    animation: cp-sidebar-arrive .75s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.main-content > .topbar {
+    animation: cp-page-arrive .7s .08s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.main-content > section {
+    animation: cp-page-arrive .8s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.welcome-section {
+    isolation: isolate;
+    animation: cp-hero-arrive .9s .16s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.welcome-section::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 58%;
+    height: 180%;
+    top: -45%;
+    right: -14%;
+    pointer-events: none;
+    background: radial-gradient(ellipse, rgba(53,197,255,.22), rgba(22,139,255,.08) 38%, transparent 70%);
+    filter: blur(12px);
+    animation: cp-aurora-drift 11s ease-in-out infinite;
+}
+
+.welcome-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid rgba(53,197,255,.16);
+    border-radius: inherit;
+    animation: cp-border-glow 5s ease-in-out infinite;
+}
+
+.welcome-section h2 {
+    animation: cp-page-arrive .8s .28s both;
+}
+
+.welcome-section p {
+    animation: cp-page-arrive .8s .38s both;
+}
+
+.welcome-section a {
+    position: relative;
+    overflow: hidden;
+    animation: cp-page-arrive .8s .48s both;
+}
+
+.welcome-section a::after,
+button::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: 0;
+    width: 38%;
+    height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+    transform: translateX(-150%) skewX(-18deg);
+    pointer-events: none;
+}
+
+.welcome-section a:hover::after,
+button:hover::after {
+    animation: cp-sheen .85s ease;
+}
+
+.overview-card,
+.algorithm-card,
+.process-input,
+.simulation-controls,
+.cpu-visualization,
+.simulation-results,
+.dsa-card,
+.operation-explanation,
+.comparison-table,
+.project-information,
+.admin-card {
+    animation: cp-card-enter .75s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.overview-card:nth-child(2),
+.algorithm-card:nth-child(2),
+.dsa-card:nth-child(2),
+.admin-card:nth-child(2) {
+    animation-delay: .10s;
+}
+
+.overview-card:nth-child(3),
+.algorithm-card:nth-child(3),
+.dsa-card:nth-child(3) {
+    animation-delay: .20s;
+}
+
+.overview-card,
+.algorithm-card,
+.dsa-card,
+.admin-card {
+    position: relative;
+    transition: transform .35s cubic-bezier(.2,.75,.25,1),
+                border-color .35s ease,
+                box-shadow .35s ease,
+                background .35s ease;
+}
+
+.overview-card:hover,
+.algorithm-card:hover,
+.dsa-card:hover,
+.admin-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 34px rgba(0,0,0,.22), 0 0 22px rgba(22,139,255,.10);
+}
+
+section h2 {
+    position: relative;
+}
+
+.algorithm-overview > h2::after,
+section > h2::after {
+    content: "";
+    display: block;
+    height: 2px;
+    width: min(100%, 76px);
+    margin-top: 9px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--electric-blue), var(--cyan), transparent);
+    animation: cp-title-line .8s .3s both;
+}
+
+.navigation a {
+    position: relative;
+    overflow: hidden;
+    transition: color .25s ease, background .3s ease, transform .3s ease;
+}
+
+.navigation a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: var(--cyan);
+    transform: scaleY(0);
+    transition: transform .25s ease;
+}
+
+.navigation a:hover {
+    transform: translateX(4px);
+}
+
+.navigation a:hover::before {
+    transform: scaleY(1);
+}
+
+button {
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s cubic-bezier(.2,.75,.25,1),
+                box-shadow .25s ease,
+                background .25s ease;
+}
+
+button:active,
+.welcome-section a:active {
+    transform: translateY(1px) scale(.98);
+}
+
+input,
+select {
+    transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+input:focus,
+select:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 3px rgba(22,139,255,.10), 0 0 18px rgba(22,139,255,.12);
+}
+
+#gantt-chart {
+    scroll-behavior: smooth;
+}
+
+.gantt-block {
+    transform-origin: left center;
+    animation: cp-block-in .48s cubic-bezier(.2,.8,.2,1) both;
+    transition: filter .25s ease, transform .25s ease;
+}
+
+.gantt-block:hover {
+    filter: brightness(1.16);
+    transform: translateY(-3px);
+}
+
+.queue-item {
+    animation: cp-item-in .42s cubic-bezier(.2,.8,.2,1) both;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.queue-item:nth-child(2) { animation-delay: .06s; }
+.queue-item:nth-child(3) { animation-delay: .12s; }
+.queue-item:nth-child(4) { animation-delay: .18s; }
+.queue-item:nth-child(5) { animation-delay: .24s; }
+.queue-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(22,139,255,.15);
+}
+
+.cpu-status p {
+    transition: border-color .25s ease, transform .25s ease, background .25s ease;
+    border: 1px solid transparent;
+}
+
+.cpu-status p:hover {
+    transform: translateY(-3px);
+    border-color: var(--border);
+    background: var(--card-hover);
+}
+
+.cpu-status p:first-child span {
+    animation: cp-pulse 3s ease-in-out infinite;
+    border-radius: 5px;
+}
+
+tbody tr {
+    transition: background .25s ease, transform .25s ease;
+}
+
+tbody tr:hover {
+    transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
